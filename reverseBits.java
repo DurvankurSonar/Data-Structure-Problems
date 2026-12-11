@@ -40,10 +40,12 @@ Follow up: If this function is called many times, how would you optimize it?*/
 
 class Solution {
     public int reverseBits(int n) {
-        String str=Integer.toBinaryString(n);
-        StringBuilder str_1=new StringBuilder(str);
-        String rev=str_1.reverse().toString();
-        rev=rev+"0".repeat(32-rev.length());
-        return Integer.parseInt(rev,2);
+        String binary=Integer.toBinaryString(n);
+        while(binary.length()<32)
+            binary="0"+binary;
+        StringBuilder s2=new StringBuilder();
+        for(int i=binary.length()-1;i>=0;i--)
+            s2.append(binary.charAt(i));
+        return Integer.parseInt(s2.toString(),2);
     }
 }
